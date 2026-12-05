@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f0e9">
+  <title>Ruang Cerita — Jadwal Foto</title>
+
+  <style>
+    :root {
+      --cream: #f5f0e9;
+      --paper: #fffdf9;
+      --ink: #292720;
+      --muted: #777168;
+      --accent: #bd644c;
+      --line: #e8dfd4;
+      --green: #287b54;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .header {
+      width: min(1080px, calc(100% - 40px));
+      height: 76px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 600 1.2rem Georgia, serif;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: var(--ink);
+    }
+
+    .header-note {
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    .hero {
+      width: min(1080px, calc(100% - 40px));
+      min-height: 490px;
+      margin: 20px auto 65px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 16px 0;
+      font: 500 clamp(3.2rem, 7vw, 5.4rem)/.98 Georgia, serif;
+      letter-spacing: -.06em;
+    }
+
+    h1 em {
+      color: var(--accent);
+      font-weight: 400;
+    }
+
+    .intro {
+      max-width: 430px;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .scene {
+      min-height: 420px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+      border-radius: 48% 48% 12px 12px;
+      background: linear-gradient(145deg, #d7c6aa, #85866a 58%, #515348);
+    }
+
+    .sun {
+      width: 75px;
+      height: 75px;
+      position: absolute;
+      top: 50px;
+      right: 50px;
+      border-radius: 50%;
+      background: #f4dbb8;
+    }
+
+    .arch {
+      width: 55%;
+      height: 72%;
+      position: absolute;
+      bottom: 0;
+      left: 12%;
+      border: 15px solid #eee6d9;
+      border-bottom: 0;
+      border-radius: 150px 150px 0 0;
+    }
+
+    .floor {
+      height: 24%;
+      position: absolute;
+      right: -10%;
+      bottom: 0;
+      left: -10%;
+      background: #b38a67;
+      transform: rotate(-5deg);
+    }
+
+    .camera-card {
+      z-index: 1;
+      width: 190px;
+      padding: 22px 16px;
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: 0 18px 45px #24231f30;
+      text-align: center;
+      transform: rotate(4deg);
+    }
+
+    .camera {
+      width: 85px;
+      height: 62px;
+      margin: 0 auto 15px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: white;
+      background: var(--ink);
+      font-size: 2rem;
+    }
+
+    .camera-card strong {
+      font: 1.1rem Georgia, serif;
+    }
+
+    .camera-card p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    .booking-section {
+      padding: 75px 20px;
+      background: var(--paper);
+    }
+
+    .booking {
+      width: min(900px, 100%);
+      margin: auto;
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 55px;
+      align-items: start;
+    }
+
+    .booking-copy h2,
+    .closing h2 {
+      margin: 10px 0;
+      font: 500 clamp(2.2rem, 4vw, 3.2rem)/1.1 Georgia, serif;
+      letter-spacing: -.04em;
+    }
+
+    .booking-copy > p:not(.eyebrow) {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .steps {
+      margin: 25px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .steps li {
+      margin: 14px 0;
+      color: #5d594f;
+      font-size: .88rem;
+    }
+
+    .form-card {
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 15px 40px #33261b0a;
+    }
+
+    .form-card h3 {
+      margin: 0;
+      font: 1.45rem Georgia, serif;
+    }
+
+    .form-description {
+      margin: 8px 0 23px;
+      color: var(--muted);
+      font-size: .84rem;
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: .84rem;
+      font-weight: 650;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 1px solid #ded8cf;
+      border-radius: 7px;
+      color: var(--ink);
+      background: white;
+      font: inherit;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid #bd644c55;
+      border-color: var(--accent);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 13px;
+    }
+
+    button {
+      width: 100%;
+      min-height: 50px;
+      margin-top: 5px;
+      border: 0;
+      border-radius: 7px;
+      color: white;
+      background: var(--green);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #206743;
+    }
+
+    .form-note {
+      margin: 13px 0 0;
+      color: var(--muted);
+      font-size: .75rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .closing {
+      padding: 65px 20px;
+      color: white;
+      background: #292a25;
+      text-align: center;
+    }
+
+    .closing .eyebrow {
+      color: #ddb295;
+    }
+
+    .closing p:last-child {
+      color: #d0cec6;
+    }
+
+    footer {
+      padding: 18px;
+      color: #c3beb4;
+      background: #20211d;
+      font-size: .78rem;
+      text-align: center;
+    }
+
+    @media (max-width: 720px) {
+      .header {
+        width: calc(100% - 32px);
+      }
+
+      .header-note {
+        max-width: 140px;
+        text-align: right;
+      }
+
+      .hero {
+        width: calc(100% - 36px);
+        margin: 25px auto 45px;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+      }
+
+      .intro {
+        margin-right: auto;
+        margin-left: auto;
+      }
+
+      .scene {
+        min-height: 340px;
+      }
+
+      .booking {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .booking-copy {
+        text-align: center;
+      }
+
+      .steps {
+        display: inline-block;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .form-card {
+        padding: 22px 17px;
+      }
+
+      .row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      h1 {
+        font-size: 3.4rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <a class="brand" href="#">
+      <span class="brand-icon" aria-hidden="true">✳</span>
+      Ruang Cerita
+    </a>
+    <span class="header-note">Studio foto · Momen jadi cerita</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Abadikan ceritamu</p>
+        <h1>Momen kecil,<br><em>cerita besar.</em></h1>
+        <p class="intro">
+          Pilih waktu untuk sesi foto di studio. Tentukan hari dan jam yang
+          kamu inginkan, lalu kirim permintaan jadwal lewat WhatsApp.
+        </p>
+      </div>
+
+      <div class="scene" role="img" aria-label="Ilustrasi suasana studio foto">
+        <div class="sun"></div>
+        <div class="arch"></div>
+        <div class="floor"></div>
+        <div class="camera-card">
+          <div class="camera" aria-hidden="true">◎</div>
+          <strong>Stay a little</strong>
+          <p>and make a memory</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking-section" id="jadwal">
+      <div class="booking">
+        <div class="booking-copy">
+          <p class="eyebrow">Pilih waktu</p>
+          <h2>Jadwalkan sesi fotomu.</h2>
+          <p>
+            Isi nama, tanggal, dan jam foto. WhatsApp akan terbuka dengan
+            pesan yang sudah disiapkan untuk dikirim.
+          </p>
+          <ol class="steps">
+            <li>1. Isi nama dan tanggal foto</li>
+            <li>2. Pilih jam yang kamu inginkan</li>
+            <li>3. Kirim permintaan melalui WhatsApp</li>
+          </ol>
+        </div>
+
+        <form class="form-card" id="booking-form">
+          <h3>Form jadwal foto</h3>
+          <p class="form-description">Pilih waktu yang paling cocok buatmu.</p>
+
+          <div class="field">
+            <label for="name">Nama kamu</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              placeholder="Contoh: Nadia"
+              autocomplete="name"
+              maxlength="80"
+              required
+            >
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="date">Tanggal foto</label>
+              <input id="date" name="date" type="date" required>
+            </div>
+
+            <div class="field">
+              <label for="time">Jam foto</label>
+              <select id="time" name="time" required>
+                <option value="" selected disabled>Pilih jam</option>
+                <option value="09.00">09.00</option>
+                <option value="10.00">10.00</option>
+                <option value="11.00">11.00</option>
+                <option value="13.00">13.00</option>
+                <option value="14.00">14.00</option>
+                <option value="15.00">15.00</option>
+                <option value="16.00">16.00</option>
+                <option value="17.00">17.00</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit">Kirim jadwal ke WhatsApp</button>
+          <p class="form-note">
+            Jadwal ini merupakan permintaan. Konfirmasi ketersediaan waktunya
+            lewat chat, ya.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <section class="closing">
+      <p class="eyebrow">Sampai bertemu</p>
+      <h2>Siapkan senyum terbaikmu.</h2>
+      <p>Kami tunggu ceritamu di studio.</p>
+    </section>
+  </main>
+
+  <footer>© 2026 Ruang Cerita · Setiap momen punya cerita.</footer>
+
+  <script>
+    const form = document.getElementById("booking-form");
+    const dateInput = document.getElementById("date");
+
+    // Batasi pilihan tanggal agar tidak bisa memilih hari yang sudah lewat.
+    const today = new Date();
+    const localDate = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
+
+    dateInput.min = localDate;
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (!form.reportValidity()) {
+        return;
+      }
+
+      const name = document.getElementById("name").value.trim();
+      const [year, month, day] = dateInput.value.split("-").map(Number);
+      const photoDate = new Date(year, month - 1, day);
+      const formattedDate = new Intl.DateTimeFormat("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      }).format(photoDate);
+
+      const time = document.getElementById("time").value;
+      const message = [
+        "Halo, saya ingin mengajukan jadwal foto.",
+        "",
+        `Nama: ${name}`,
+        `Tanggal: ${formattedDate}`,
+        `Jam: ${time}`,
+        "",
+        "Mohon konfirmasi apakah jadwal tersebut tersedia. Terima kasih!"
+      ].join("\n");
+
+      // Nomor 05743369366 ditulis dalam format internasional Indonesia.
+      const whatsappNumber = "625743369366";
+      const whatsappUrl =
+        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    });
+  </script>
+</body>
+</html>
+```
